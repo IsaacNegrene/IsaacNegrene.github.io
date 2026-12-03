@@ -269,3 +269,25 @@ form.contact-form { display: grid; gap: 14px; }
 .soon-box .btns { margin-top: 16px; }
 .soon-box .btn { color: #0c0d0f; }
 .soon-box .btn.ghost { color: var(--text); }
+
+/* carrossel: guitarristas tocando as lines */
+.players { overflow: hidden; }
+.pl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.pl-head p { max-width: 560px; margin: 0; }
+.pl-nav { display: flex; gap: 10px; flex: none; }
+.pl-nav button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-3); color: var(--text); font: 600 22px/1 var(--head); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.pl-nav button:hover { background: var(--accent); border-color: var(--accent); color: #0c0d0f; }
+.pl-track { list-style: none; margin: 0; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - var(--max)) / 2 + 24px));
+  padding: 4px max(24px, calc((100vw - var(--max)) / 2 + 24px)) 18px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.pl-card { flex: none; width: 220px; scroll-snap-align: start; }
+.pl-play, .pl-card video { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--bg-3); border: 1px solid var(--line); padding: 0; cursor: pointer; object-fit: cover; }
+.pl-play img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s, filter .3s; filter: saturate(.85); }
+.pl-play:hover img { transform: scale(1.04); filter: none; }
+.pl-icon { position: absolute; inset: auto 12px 12px auto; width: 46px; height: 46px; border-radius: 50%; background: rgba(12,13,15,.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.25); }
+.pl-icon::after { content: ""; position: absolute; left: 18px; top: 14px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #fff; }
+.pl-play:hover .pl-icon { background: var(--accent); border-color: var(--accent); }
+.pl-name { display: block; margin-top: 10px; font: 600 16px/1.2 var(--head); letter-spacing: .06em; color: var(--muted); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-name:hover { color: var(--accent); }
+.pl-cta { margin: 24px 0 0; color: var(--muted); }
+.pl-cta a { color: var(--accent); }
+@media (max-width: 700px) { .pl-head { flex-direction: column; align-items: flex-start; } .pl-nav { display: none; } .pl-card { width: 62vw; max-width: 240px; } }

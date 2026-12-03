@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=85627568">
+<link rel="stylesheet" href="/assets/site.css?v=eb733ad4">
 <style>:root{--accent:var(--c1)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.modernlinearvocabulary.com/vol1/"}, {"@type": "ListItem", "position": 2, "url": "https://www.modernlinearvocabulary.com/vol2/"}, {"@type": "ListItem", "position": 3, "url": "https://www.modernlinearvocabulary.com/vol3/"}, {"@type": "ListItem", "position": 4, "url": "https://www.modernlinearvocabulary.com/vol4/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.modernlinearvocabulary.com/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://www.modernlinearvocabulary.com/shop/"}]}]}</script>
 </head>
@@ -113,6 +113,22 @@ document.querySelectorAll('form[data-ajax]').forEach(function (f) {
       .then(function (r) { if (json && !r.ok) throw 0; st.textContent = st.dataset.ok; st.className = 'form-status ok'; f.reset(); })
       .catch(function () { st.textContent = st.dataset.err; st.className = 'form-status err'; })
       .finally(function () { btn.disabled = false; });
+  });
+});
+document.querySelectorAll('.players').forEach(function (sec) {
+  var tr = sec.querySelector('.pl-track');
+  function step() { var c = tr.querySelector('.pl-card'); return c ? (c.offsetWidth + 16) * Math.max(1, Math.floor(tr.clientWidth / (c.offsetWidth + 16)) - 1) : 300; }
+  sec.querySelector('.pl-prev').addEventListener('click', function () { tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  sec.querySelector('.pl-next').addEventListener('click', function () { tr.scrollBy({ left: step(), behavior: 'smooth' }); });
+  tr.querySelectorAll('.pl-play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tr.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      var v = document.createElement('video');
+      v.src = b.dataset.src; v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = b.querySelector('img').src;
+      v.setAttribute('aria-label', b.getAttribute('aria-label'));
+      v.addEventListener('play', function () { tr.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });
+      b.replaceWith(v); v.play().catch(function () {});
+    });
   });
 });
 document.querySelector('.menu-toggle').addEventListener('click', function () {
