@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8040096b">
+<link rel="stylesheet" href="/assets/site.css?v=e0077c89">
 <style>:root{--accent:var(--c1)}</style>
 
 </head>
@@ -97,6 +97,16 @@ document.querySelectorAll('form[data-ajax]').forEach(function (f) {
       .finally(function () { btn.disabled = false; });
   });
 });
+// carrossel: seta de "tem mais" no celular
+(function () {
+  document.querySelectorAll('.pl-wrap').forEach(function (w) {
+    var tr = w.querySelector('.pl-track'), h = w.querySelector('.pl-hint');
+    if (!tr || !h) return;
+    function upd() { w.classList.toggle('at-end', tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 8); }
+    tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    h.addEventListener('click', function () { var c = tr.querySelector('.pl-card'); tr.scrollBy({ left: c ? c.offsetWidth + 16 : 200, behavior: 'smooth' }); });
+  });
+})();
 // carrossel: ampliação estilo Dock do Mac (só com mouse)
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
